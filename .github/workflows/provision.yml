@@ -62,7 +62,7 @@ jobs:
           [ -z "$func" ] || version="$(az functionapp config appsettings list -g "$rg" -n "$func" --query "[?name=='APP_VERSION'].value | [0]" -o tsv)"
           echo "version=${version:+v$version}" >> "$GITHUB_OUTPUT"
           echo "Running: ${version:-nothing yet}"
-      - uses: Azure/setup-azd@0b7e3a35ab00f2eee7080c845eb39c3f0ebfa553 # v2.4.0
+      - uses: Azure/setup-azd@413f112a14d9b57e38ed09d704c451124cd4ff08 # v2.4.1
       - name: Provision
         run: |
           azd auth login --federated-credential-provider github --client-id "${{ vars.AZURE_CLIENT_ID }}" --tenant-id "${{ vars.AZURE_TENANT_ID }}"
